@@ -1,0 +1,59 @@
+name: Portfolio quality checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install isolated test tools
+        run: |
+          npm install --prefix /tmp/portfolio-qa --no-audit --no-fund playwright@1.58.2 @lhci/cli@0.15.1
+          /tmp/portfolio-qa/node_modules/.bin/playwright install --with-deps chromium
+      - name: Start server
+        run: |
+          npm start -- --port 3000 > /tmp/portfolio.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:3000/api/health; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/portfolio.log
+          exit 1
+      - name: Browser smoke tests
+        run: |
+          cp tests/browser-smoke.cjs /tmp/portfolio-qa/browser-smoke.cjs
+          node /tmp/portfolio-qa/browser-smoke.cjs
+      - name: Lighthouse audit
+        run: /tmp/portfolio-qa/node_modules/.bin/lhci autorun --collect.url=http://localhost:3000 --collect.numberOfRuns=1 --assert.preset=lighthouse:no-pwa --upload.target=filesystem --upload.outputDir=./lighthouse-report
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-quality-report
+          path: |
+            lighthouse-report/
+            qa-screenshots/
+            /tmp/portfolio.log
+  dependencies:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm audit --omit=dev --audit-level=high
