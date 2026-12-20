@@ -1,0 +1,39 @@
+name: Next.js verification
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm run build
+      - run: npm run lint
+      - name: Smoke test routes without credentials
+        run: |
+          npm start -- --port 3000 > /tmp/portfolio.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:3000/api/health; then break; fi
+            sleep 2
+          done
+          curl -fsS http://localhost:3000/ > /tmp/home.html
+          curl -fsS http://localhost:3000/robots.txt
+          curl -fsS http://localhost:3000/sitemap.xml
+          for route in chat contact; do
+            status=$(curl -sS -o /tmp/response.json -w '%{http_code}' -H 'Content-Type: application/json' -d '{}' http://localhost:3000/api/$route)
+            test "$status" = 400 || test "$status" = 422
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nextjs-lockfile
+          path: package-lock.json
