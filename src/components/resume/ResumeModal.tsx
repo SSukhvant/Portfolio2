@@ -140,7 +140,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           {/* Core Projects */}
           <div className="space-y-3 font-sans">
             <h3 className="font-mono text-xs text-[#00873D] dark:text-[#00FF66] font-medium uppercase tracking-widest">
-              FEATURED PRODUCTION PROJECTS
+              SELECTED PROJECTS
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {projectsData.map((proj) => (
