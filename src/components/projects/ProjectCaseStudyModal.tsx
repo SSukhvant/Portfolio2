@@ -146,10 +146,10 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({ pr
           <div className="space-y-2 font-sans bg-[#00A84F]/[0.05] dark:bg-[#00FF66]/[0.03] border border-[#00A84F]/30 dark:border-[#00FF66]/20 p-4 rounded-xl">
             <h4 className="font-mono-tech text-xs text-[#00873D] dark:text-[#00FF66] font-semibold uppercase tracking-wider flex items-center gap-1.5">
               <Shield className="w-3.5 h-3.5 text-[#00873D] dark:text-[#00FF66]" />
-              ## 07. MEASURED IMPACT & OUTCOMES
+              ## 07. OUTCOMES
             </h4>
             <p className="text-[#222222] dark:text-[#E5E5E5] leading-relaxed font-light">
-              {project.caseStudy.impact}
+              {project.caseStudy.outcome}
             </p>
           </div>
 
@@ -158,10 +158,11 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({ pr
         {/* Modal Footer */}
         <div className="bg-[#FAFAFA] dark:bg-[#0D0D0D] border-t border-[#E5E7E5] dark:border-[#151A15] px-6 py-3.5 flex items-center justify-between text-xs">
           <div className="text-[#666666] dark:text-[#8A8A8A]">
-            Verified Workstation Case Study
+            Project case study
           </div>
 
           <div className="flex items-center gap-3">
+            {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" className="text-[#00873D] dark:text-[#00FF66]">Visit project</a>}
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
