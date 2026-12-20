@@ -36,7 +36,7 @@ export const SukhvantAICore: React.FC<SukhvantAICoreProps> = ({ onOpen, isOpen, 
                 <div className="w-1.5 h-1.5 rounded-full bg-[#00FF66] animate-pulse"></div>
                 <span className="font-medium">Ask ORIN</span>
                 <span className="text-[#8A8A8A] text-[10px] bg-[#141414] px-1.5 py-0.5 rounded border border-white/10 font-mono">
-                  ⌘ Click
+                  Personal AI Assistant
                 </span>
               </motion.div>
             )}
@@ -59,7 +59,7 @@ export const SukhvantAICore: React.FC<SukhvantAICoreProps> = ({ onOpen, isOpen, 
           >
             {/* Perfectly Circular Colorful AI Energy Core */}
             <div className="relative shrink-0">
-              <AIOrb size="md" state={isHovered ? 'hover' : 'idle'} />
+              <AIOrb size="lg" state={isHovered ? 'hover' : 'idle'} />
             </div>
 
             {/* Brand / Online Service Label */}
@@ -68,7 +68,7 @@ export const SukhvantAICore: React.FC<SukhvantAICoreProps> = ({ onOpen, isOpen, 
                 <span className={`font-mono-tech text-[11px] font-semibold tracking-wider transition-colors ${
                   theme === 'dark' ? 'text-white group-hover:text-[#00FF66]' : 'text-[#111111] group-hover:text-[#00873D]'
                 }`}>
-                  SUKHVANT AI
+                  ORIN
                 </span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#00FF66] shadow-[0_0_6px_#00FF66]"></span>
               </div>
