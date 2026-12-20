@@ -69,7 +69,7 @@ export const AIEngineeringSection: React.FC<AIEngineeringSectionProps> = ({
                 onClick={onOpenAI}
                 className="bg-[#00FF66] text-black font-semibold tracking-wider uppercase px-4 py-2 rounded-lg hover:bg-[#00D957] transition-all flex items-center gap-2 shadow-[0_0_12px_rgba(0,255,102,0.25)] cursor-pointer"
               >
-                <span>✦ Test Sukhvant AI Live</span>
+                <span>✦ Test ORIN Live</span>
               </button>
               <button
                 id="ai-eng-view-saas-btn"
