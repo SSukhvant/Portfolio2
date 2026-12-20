@@ -174,8 +174,8 @@ For the current free/testing setup, Resend's testing sender can be used with the
 | Layer | Technologies |
 |---|---|
 | UI | React 19, TypeScript, Tailwind CSS, Lucide, Motion |
-| Build | Vite |
-| Server | Node.js, Express, TypeScript/TSX |
+| Framework | Next.js 16 App Router |
+| Server | Next.js Route Handlers, Node.js |
 | AI | Google Gemini API |
 | Email | Resend |
 | Deployment | Vercel |
@@ -187,7 +187,7 @@ For the current free/testing setup, Resend's testing sender can be used with the
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 20.9+
 - npm
 - Gemini API key
 - Resend API key for contact-form email
