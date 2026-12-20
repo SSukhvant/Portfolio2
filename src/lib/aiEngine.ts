@@ -811,7 +811,7 @@ function localAnswer(
     ])
   ) {
     return out(
-      "Sukhvant's featured work includes the AI-Powered SaaS Platform, Invoice Builder SaaS, CareerLooms and commercial client platforms. Together they demonstrate AI engineering, full-stack SaaS development, frontend architecture, backend APIs, databases, payments and production product engineering.",
+      "Sukhvant's featured work includes MyDocsLab, WorkPulse, ORIN and commercial client websites. Together they demonstrate AI engineering, full-stack SaaS development, frontend architecture, backend APIs, databases, payments and production product engineering.",
       ['Projects'],
       'navigate-projects'
     );
@@ -825,18 +825,18 @@ function localAnswer(
     );
   }
 
-  if (q.includes('invoice builder') || q.includes('invoice')) {
+  if (q.includes('mydocslab') || q.includes('invoice builder') || q.includes('invoice')) {
     return out(
-      "Invoice Builder SaaS is a full-stack subscription product built with Next.js, TypeScript, Supabase, PostgreSQL and Stripe. It includes a real-time invoice builder, authentication, multi-tenant profiles, Stripe subscriptions/webhooks, revenue analytics and PDF/email delivery workflows.",
-      ['Invoice Builder SaaS', 'Projects'],
+      "MyDocsLab is a live invoicing SaaS built with Next.js, TypeScript, Supabase, PostgreSQL and Razorpay. It includes invoice creation, PDF export, sharing, reusable business and customer records, receivables analytics and subscription billing.",
+      ['MyDocsLab', 'Projects'],
       'navigate-projects'
     );
   }
 
-  if (q.includes('careerlooms')) {
+  if (q.includes('workpulse')) {
     return out(
-      "CareerLooms is a high-performance job portal built with Next.js, Firebase, TypeScript and Tailwind CSS, focused on fast search/filtering, SEO-friendly job pages, real-time application tracking and mobile accessibility.",
-      ['CareerLooms', 'Projects'],
+      "WorkPulse is a job discovery and career publication platform built with Next.js, Neon PostgreSQL, Prisma and Better Auth. It provides direct employer application links and scheduled listing maintenance.",
+      ['WorkPulse', 'Projects'],
       'navigate-projects'
     );
   }
