@@ -65,8 +65,8 @@ export const AIOrb: React.FC<AIOrbProps> = ({size='md', state='idle', className=
       <g fill="none" stroke="var(--orin-ring)">
         {[123,118,104,84,65].map((r,i)=><circle key={r} cx="160" cy="160" r={r} opacity={[.15,.25,.12,.18,.5][i]} strokeWidth=".7"/>)}
         {Array.from({length:120},(_,i)=>{const a=i*Math.PI/60,r=i%5===0?112:114;return <line key={i} x1={160+r*Math.cos(a)} y1={160+r*Math.sin(a)} x2={160+116*Math.cos(a)} y2={160+116*Math.sin(a)} strokeWidth={i%5===0?1.2:.5} opacity={i%5===0?.75:.3}/>;})}
-        <g className="orin-cw">{[[107,3,'70 22 16 79',.8],[111,.8,'100 29 30 35',.55],[75,2.3,'66 12 17 29',1],[71,.7,'34 7 5 12',.65]].map(([r,w,d,o])=><circle key={r} cx="160" cy="160" r={r} strokeWidth={w} strokeDasharray={d} opacity={o}/>)}</g>
-        <g className="orin-ccw">{[[94,4,'42 9 42 69',.65],[89,1,'55 12 10 22',.8],[81,.8,'23 6 9 6',.4]].map(([r,w,d,o])=><circle key={r} cx="160" cy="160" r={r} strokeWidth={w} strokeDasharray={d} opacity={o}/>)}</g>
+        <g className="orin-cw">{[[107,3,'70 22 16 79',.8],[111,.8,'100 29 30 35',.55],[75,2.3,'66 12 17 29',1],[71,.7,'34 7 5 12',.65]].map(([r,w,d,o])=><circle key={r} cx="160" cy="160" r={Number(r)} strokeWidth={Number(w)} strokeDasharray={String(d)} opacity={Number(o)}/>)}</g>
+        <g className="orin-ccw">{[[94,4,'42 9 42 69',.65],[89,1,'55 12 10 22',.8],[81,.8,'23 6 9 6',.4]].map(([r,w,d,o])=><circle key={r} cx="160" cy="160" r={Number(r)} strokeWidth={Number(w)} strokeDasharray={String(d)} opacity={Number(o)}/>)}</g>
         <circle cx="160" cy="160" r="54" strokeWidth="1.4"/><circle cx="160" cy="160" r="59" opacity=".6"/><circle cx="160" cy="160" r="63" strokeWidth="2" strokeDasharray="30 16" opacity=".8"/>
       </g>
     </svg>}
