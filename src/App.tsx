@@ -65,7 +65,7 @@ export default function App() {
         <ContactSection />
       </main>
       <Footer onOpenCommandPalette={() => setIsCmdPaletteOpen(true)} />
-      <SukhvantAICore isOpen={isAIOpen} onOpen={() => setIsAIOpen(true)} />
+      <SukhvantAICore theme={theme} isOpen={isAIOpen} onOpen={() => setIsAIOpen(true)} />
       <SukhvantAIPanel isOpen={isAIOpen} onClose={() => setIsAIOpen(false)} onNavigateSection={handleScrollToSection} onOpenResume={() => setIsResumeOpen(true)} theme={theme} />
       <CommandPalette isOpen={isCmdPaletteOpen} onClose={() => setIsCmdPaletteOpen(false)} theme={theme} onToggleTheme={handleToggleTheme} onOpenAI={() => { setIsCmdPaletteOpen(false); setIsAIOpen(true); }} onOpenResume={() => { setIsCmdPaletteOpen(false); setIsResumeOpen(true); }} onNavigateSection={handleScrollToSection} />
       <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
