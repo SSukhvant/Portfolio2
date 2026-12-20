@@ -46,8 +46,7 @@ export interface SkillCluster {
 export interface CurrentlyBuildingItem {
   id: string;
   title: string;
-  status: 'In Progress' | 'Active Testing' | 'Alpha';
-  progress: number;
+  status: 'In Progress' | 'Active Testing' | 'Alpha' | 'Live / Improving';
   description: string;
   tech: string[];
 }

@@ -105,19 +105,12 @@ Docker · Git · GitHub · Linux · Bash
 
 ## `./selected-work`
 
-### AI-Powered SaaS Platform
+### Selected products
 
-A context-aware intelligence platform combining full-stack architecture with AI agents, LLM workflows, MCP tooling, streaming and tenant-aware data isolation.
-
-### Invoice Builder SaaS
-
-A subscription SaaS product with invoice creation, authentication, Stripe billing, analytics, PostgreSQL-backed data and PDF/email workflows.
-
-### CareerLooms
-
-A high-performance job platform focused on searchable job listings, SEO-friendly pages, application workflows and responsive accessibility.
-
----
+- **MyDocsLab** — live invoicing SaaS: https://mydocslab.com
+- **WorkPulse** — job discovery and career publication platform using Neon and Prisma.
+- **ORIN** — portfolio-grounded AI assistant using Gemini and local knowledge fallbacks.
+- **Client websites** — professional and freelance web development.
 
 ## `./recruiter-mode`
 

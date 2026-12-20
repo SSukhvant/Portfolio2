@@ -9,8 +9,8 @@ export const CurrentlyBuildingSection: React.FC = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           number="07 / CURRENTLY BUILDING"
-          title="ACTIVE ENGINEERING SPRINTS"
-          subtitle="In-flight features, AI architectural experiments, and developer primitives."
+          title="CURRENT PRODUCT DEVELOPMENT"
+          subtitle="Products and AI workflows I am actively developing."
           commandPrompt="ps aux | grep active-builds"
         />
 
@@ -27,9 +27,7 @@ export const CurrentlyBuildingSection: React.FC = () => {
                     <Activity className="w-3.5 h-3.5 animate-pulse text-[#00873D] dark:text-[#00FF66]" />
                     <span className="font-medium text-[10px] uppercase tracking-widest">{item.status}</span>
                   </div>
-                  <span className="text-[10px] text-[#00873D] dark:text-[#00FF66] bg-[#00A84F]/10 dark:bg-[#00FF66]/10 border border-[#00A84F]/30 dark:border-[#00FF66]/30 px-2 py-0.5 rounded font-mono font-medium">
-                    {item.progress}% DONE
-                  </span>
+                  
                 </div>
 
                 <h4 className="font-editorial-serif text-lg font-normal text-[#111111] dark:text-white mb-2 leading-snug">
@@ -40,14 +38,7 @@ export const CurrentlyBuildingSection: React.FC = () => {
                   {item.description}
                 </p>
 
-                {/* Progress bar */}
-                <div className="w-full bg-[#E5E7E5] dark:bg-[#141414] border border-[#D5D7D5] dark:border-[#151A15] rounded-full h-1.5 mb-4 overflow-hidden">
-                  <div
-                    className="bg-[#00873D] dark:bg-[#00FF66] h-full rounded-full transition-all duration-1000 shadow-[0_0_8px_rgba(0,255,102,0.6)]"
-                    style={{ width: `${item.progress}%` }}
-                  />
                 </div>
-              </div>
 
               {/* Tech tags */}
               <div className="pt-3 border-t border-[#E5E7E5] dark:border-[#151A15] flex flex-wrap gap-1.5 font-mono text-[10px]">

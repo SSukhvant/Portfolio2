@@ -87,6 +87,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
           </button>
 
           <div className="flex items-center gap-2">
+            {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" className="text-[#00873D] dark:text-[#00FF66]">Visit project</a>}
             {project.githubUrl && (
               <a
                 href={project.githubUrl}

@@ -1,3 +1,4 @@
+import { projectsData } from '../data/projects';
 export interface TerminalOutputItem {
   type: 'command' | 'output' | 'error' | 'success' | 'action' | 'lines';
   text?: string;
@@ -55,7 +56,7 @@ export const executeTerminalCommand = (
           '  skills       Technical clusters & language proficiencies',
           '  projects     Featured production projects & case studies',
           '  experience   Professional career log & commits',
-          '  ai           Open Sukhvant AI assistant',
+          '  ai           Open ORIN assistant',
           '  status       Current availability & operational status',
           '  github       Developer GitHub profile & activity',
           '  resume       View / download verified resume',
@@ -125,19 +126,15 @@ export const executeTerminalCommand = (
       { type: 'output', text: 'Featured Engineering Projects:' },
       {
         type: 'lines',
-        lines: [
-          '  [1] AI-Powered SaaS Platform — Next.js, TypeScript, Node.js, PostgreSQL, AI Agents, MCP',
-          '  [2] Invoice Builder SaaS     — Next.js, TypeScript, Supabase, PostgreSQL, Stripe',
-          '  [3] CareerLooms              — Next.js, Firebase, TypeScript, Tailwind CSS',
-          '  [4] Client Platforms         — Full-stack systems across E-commerce, NGO, Travel'
-        ]
+        lines: projectsData.map((p, i) => `  [${i+1}] ${p.title} — ${p.stack.join(', ')}`)
       },
       {
         type: 'action',
         actionLabel: '→ Explore all projects',
         targetSection: 'projects',
         actionType: 'scroll'
-      }
+      },
+      ...projectsData.flatMap(p => p.liveUrl ? [{type: 'action' as const, actionLabel: `Visit ${p.title}`, actionType: 'external-link' as const, externalUrl: p.liveUrl}] : [])
     ];
   }
 
@@ -164,11 +161,11 @@ export const executeTerminalCommand = (
 
   if (lower === 'ai' || lower === 'assistant') {
     return [
-      { type: 'success', text: '✓ Sukhvant AI service active (gemini-3.7-flash / verified knowledge)' },
+      { type: 'success', text: '✓ ORIN service active' },
       { type: 'output', text: 'Ready to answer questions about architecture, experience, and projects.' },
       {
         type: 'action',
-        actionLabel: '→ Open Sukhvant AI Panel',
+        actionLabel: '→ Open ORIN Panel',
         actionType: 'open-ai'
       }
     ];
@@ -178,7 +175,7 @@ export const executeTerminalCommand = (
     return [
       { type: 'success', text: '● Available for opportunities' },
       { type: 'output', text: 'Open to Full Stack Developer and AI product development roles.' },
-      { type: 'output', text: 'Contact: sukhvantsingh581998@gmail.com' },
+      { type: 'output', text: 'Contact: sukhvantsingh2@gmail.com' },
       {
         type: 'action',
         actionLabel: '→ Open contact',
@@ -190,7 +187,7 @@ export const executeTerminalCommand = (
 
   if (lower === 'github') {
     return [
-      { type: 'output', text: 'GitHub: https://github.com' },
+      { type: 'output', text: 'GitHub: https://github.com/SSukhvant' },
       { type: 'output', text: 'Active repositories, TypeScript tooling, and full-stack SaaS builds.' },
       {
         type: 'action',
@@ -216,8 +213,8 @@ export const executeTerminalCommand = (
   if (lower === 'contact' || lower === 'email') {
     return [
       { type: 'output', text: '$ ./contact.sh' },
-      { type: 'output', text: 'Email: sukhvantsingh581998@gmail.com' },
-      { type: 'output', text: 'Status: Fast response within 24 hours.' },
+      { type: 'output', text: 'Email: sukhvantsingh2@gmail.com' },
+      { type: 'output', text: 'Available for professional enquiries.' },
       {
         type: 'action',
         actionLabel: '→ Open contact',

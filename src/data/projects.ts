@@ -2,155 +2,231 @@ import { Project } from '../types';
 
 export const projectsData: Project[] = [
   {
-    id: "ai-saas-platform",
-    title: "AI-Powered SaaS Platform",
-    slug: "ai-saas-platform",
-    tagline: "Context-aware intelligence platform powered by AI agents and Model Context Protocol (MCP)",
-    category: "AI Engineering",
-    featured: true,
-    stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "AI APIs", "AI Agents", "MCP"],
-    description: "A production-ready SaaS application where AI is deeply integrated into operational workflows. Features multi-agent tool execution, MCP connectors for external data, and context-aware business automations.",
-    features: [
-      "Multi-agent autonomous tool orchestration and task decomposition",
-      "Model Context Protocol (MCP) server integration for secure tool execution",
-      "Structured output validation with runtime schema guarantees",
-      "Real-time streaming generation with token usage telemetry",
-      "Role-based access control and multi-tenant database isolation"
+    "id": "invoice-builder-saas",
+    "title": "MyDocsLab",
+    "slug": "invoice-builder-saas",
+    "category": "Full Stack",
+    "featured": true,
+    "tagline": "Live SaaS · Invoicing and business document management",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Razorpay",
+      "Tailwind CSS",
+      "React Query",
+      "Playwright",
+      "Vercel"
     ],
-    architectureSummary: "Client (Next.js SSR) ↔ API Gateway (Node.js/Express) ↔ MCP Tool Host & LLM Engine ↔ PostgreSQL Relational Store",
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com",
-    caseStudy: {
-      overview: "Traditional software requires users to manually execute multi-step repetitive tasks. This platform embeds autonomous AI agents directly into standard business workflows to automate complex context-heavy operations.",
-      problem: "Standard LLM chatbots operate in silos without live access to proprietary company schemas, databases, or third-party APIs, leading to hallucinations and manual copy-pasting.",
-      approach: "Adopted Model Context Protocol (MCP) standards to establish safe bi-directional pipes between agent reasoning engines and backend PostgreSQL services, allowing the model to safely execute parameterized tools.",
-      architecture: "The application uses Next.js on the frontend with React Server Components, communicating with a Node.js/Express backend that hosts MCP clients. State and tenant data reside in PostgreSQL with connection pooling.",
-      keyFeatures: [
-        "Dynamic tool calling with schema validation",
-        "Agent reflection and error recovery mechanisms",
-        "Token consumption metrics and per-seat billing controls",
-        "Session persistence and reproducible agent execution logs"
+    "description": "An independent SaaS product for freelancers and small businesses to create invoices, manage business and customer records, share documents and track receivables.",
+    "features": [
+      "Invoice builder with taxes, discounts, PDF export and shareable links",
+      "Reusable business and customer profiles, signatures and notes",
+      "Analytics for paid, pending and overdue invoices",
+      "Free and Professional plans with Razorpay subscription billing",
+      "Role-based administration, support inbox and notifications"
+    ],
+    "architectureSummary": "Next.js App Router ↔ Supabase Auth / PostgreSQL ↔ Razorpay billing ↔ PDF rendering",
+    "liveUrl": "https://mydocslab.com",
+    "caseStudy": {
+      "overview": "An independent SaaS product for freelancers and small businesses to create invoices, manage business and customer records, share documents and track receivables.",
+      "problem": "Small businesses need a single workspace for invoicing and tracking receivables.",
+      "approach": "Built an integrated invoice workflow with reusable records, subscription entitlements and operational dashboards.",
+      "architecture": "Next.js App Router ↔ Supabase Auth / PostgreSQL ↔ Razorpay billing ↔ PDF rendering",
+      "keyFeatures": [
+        "Invoice builder with taxes, discounts, PDF export and shareable links",
+        "Reusable business and customer profiles, signatures and notes",
+        "Analytics for paid, pending and overdue invoices",
+        "Free and Professional plans with Razorpay subscription billing",
+        "Role-based administration, support inbox and notifications"
       ],
-      technology: [
-        { category: "Frontend", items: ["Next.js", "TypeScript", "Tailwind CSS", "Motion"] },
-        { category: "Backend & AI", items: ["Node.js", "MCP Client", "LLM APIs", "Express.js"] },
-        { category: "Database", items: ["PostgreSQL", "Prisma ORM"] }
+      "technology": [
+        {
+          "category": "Technology",
+          "items": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Supabase",
+            "PostgreSQL",
+            "Razorpay",
+            "Tailwind CSS",
+            "React Query",
+            "Playwright",
+            "Vercel"
+          ]
+        }
       ],
-      challenges: "Ensuring low-latency streaming while simultaneously validating structured tool execution schemas and maintaining strict tenant boundary security.",
-      outcome: "Delivered a rock-solid, production-ready AI SaaS foundation that handles complex data flows with complete type safety and verifiable tool execution."
+      "challenges": "Maintaining reliable billing state, document ownership and separate staging and production environments.",
+      "outcome": "Released a live invoicing SaaS with ongoing product improvements."
     }
   },
   {
-    id: "invoice-builder-saas",
-    title: "Invoice Builder SaaS",
-    slug: "invoice-builder-saas",
-    tagline: "Full-stack subscription billing, customizable PDF invoice generation, and revenue analytics",
-    category: "Full Stack",
-    featured: true,
-    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Stripe", "Tailwind CSS"],
-    description: "A database-backed SaaS solution designed for freelancers and businesses to generate, track, and dispatch compliant invoices with recurring Stripe subscriptions and real-time revenue analytics.",
-    features: [
-      "Interactive real-time invoice builder with customizable line items and taxes",
-      "Complete user authentication, session security, and multi-tenant profiles",
-      "Stripe Customer Portal and multi-tier subscription billing webhooks",
-      "Revenue tracking dashboard with payment status filters and exportable CSVs",
-      "Direct PDF generation and one-click email delivery pipeline"
+    "id": "workpulse",
+    "title": "WorkPulse",
+    "slug": "workpulse",
+    "category": "Full Stack",
+    "featured": true,
+    "tagline": "Job discovery and career publication platform",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Neon",
+      "PostgreSQL",
+      "Prisma",
+      "Better Auth",
+      "Tailwind CSS",
+      "Vercel"
     ],
-    architectureSummary: "Next.js App Router ↔ Supabase Auth & PostgreSQL ↔ Stripe Webhook Engine ↔ PDF Vector Rendering",
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com",
-    caseStudy: {
-      overview: "An end-to-end commercial SaaS application handling invoice generation, tax calculation, client CRM directories, and payment collection via Stripe.",
-      problem: "Freelancers and SMBs often struggle with disjointed invoicing tools that either lack payment integration or have overly complex enterprise interfaces.",
-      approach: "Built a lightning-fast, reactive web application with Next.js and Supabase PostgreSQL, offering instant live-preview editing and atomic Stripe checkout workflows.",
-      architecture: "Built on Next.js with Supabase for PostgreSQL persistence and Row Level Security (RLS). Webhooks synchronize Stripe subscription states asynchronously.",
-      keyFeatures: [
-        "Live interactive invoice preview with instant tax/discount calculation",
-        "Secure Stripe payment links embedded into dispatched invoices",
-        "Automated recurring invoice generation on calendar schedules",
-        "Comprehensive financial analytics: Paid, Pending, Overdue"
+    "description": "A career platform that publishes job opportunities and directs candidates to employer application pages. Development continues on publication and staff workflows.",
+    "features": [
+      "Public job discovery and direct employer application links",
+      "Staff authentication and role-based access",
+      "Scheduled job expiry and application-link checks",
+      "Neon PostgreSQL with Prisma data access"
+    ],
+    "architectureSummary": "Next.js ↔ Better Auth ↔ Prisma ↔ Neon PostgreSQL",
+    "liveUrl": "https://workpulse-ten-mu.vercel.app",
+    "caseStudy": {
+      "overview": "A career platform that publishes job opportunities and directs candidates to employer application pages. Development continues on publication and staff workflows.",
+      "problem": "Job seekers need relevant listings and reliable application destinations.",
+      "approach": "Developed a publication workflow with controlled staff access and automated listing maintenance.",
+      "architecture": "Next.js ↔ Better Auth ↔ Prisma ↔ Neon PostgreSQL",
+      "keyFeatures": [
+        "Public job discovery and direct employer application links",
+        "Staff authentication and role-based access",
+        "Scheduled job expiry and application-link checks",
+        "Neon PostgreSQL with Prisma data access"
       ],
-      technology: [
-        { category: "Frontend", items: ["Next.js", "TypeScript", "Tailwind CSS"] },
-        { category: "Backend & DB", items: ["Supabase", "PostgreSQL", "Stripe API"] }
+      "technology": [
+        {
+          "category": "Technology",
+          "items": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Neon",
+            "PostgreSQL",
+            "Prisma",
+            "Better Auth",
+            "Tailwind CSS",
+            "Vercel"
+          ]
+        }
       ],
-      challenges: "Synchronizing asynchronous Stripe webhook events reliably with Supabase database state without race conditions during simultaneous customer checkouts.",
-      outcome: "A production-grade, highly responsive web product that enables rapid invoicing and friction-free subscription monetization."
+      "challenges": "Keeping listings current and validating external application destinations.",
+      "outcome": "A deployed platform under active development."
     }
   },
   {
-    id: "careerlooms",
-    title: "CareerLooms",
-    slug: "careerlooms",
-    tagline: "High-performance job portal and career matching platform with real-time indexing",
-    category: "Frontend Architecture",
-    featured: true,
-    stack: ["Next.js", "Firebase", "TypeScript", "Tailwind CSS"],
-    description: "A dynamic tech job exploration platform engineered for speed, SEO discoverability, faceted multi-attribute filtering, and real-time application tracking.",
-    features: [
-      "Multi-faceted search and filter engine by salary, location, tech stack, and experience",
-      "Search-engine optimized static and server-rendered job detail routes",
-      "Firebase real-time database integration for applicant submissions",
-      "Responsive, clean UI engineered for high conversion and mobile accessibility"
+    "id": "ai-saas-platform",
+    "title": "ORIN — Personal AI Assistant",
+    "slug": "ai-saas-platform",
+    "category": "AI Engineering",
+    "featured": true,
+    "tagline": "Context-aware conversational portfolio assistant",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "Gemini",
+      "Vite",
+      "Tailwind CSS"
     ],
-    architectureSummary: "Next.js SSR/ISR ↔ Firebase Firestore ↔ Tailwind CSS Engine",
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com",
-    caseStudy: {
-      overview: "CareerLooms is a dedicated job discovery platform connecting developers and tech talent with curated opportunities across global companies.",
-      problem: "Many job boards suffer from slow client-side filtering, poor SEO ranking, and sluggish mobile performance.",
-      approach: "Leveraged Next.js Incremental Static Regeneration (ISR) combined with Firebase Firestore real-time listeners for fast data updates and high lighthouse scores.",
-      architecture: "Next.js frontend with Tailwind CSS, utilizing Firebase for backend data storage, authentication, and job posting pipelines.",
-      keyFeatures: [
-        "Faceted instant search without page reloads",
-        "Structured Schema.org JobPosting metadata for Google Search ranking",
-        "Bookmark and application management dashboard",
-        "Mobile-first responsive drawer filters"
+    "description": "A personal AI assistant that helps recruiters explore my professional background, technical skills, experience and projects through conversation.",
+    "features": [
+      "Portfolio-grounded answers with source navigation",
+      "Gemini integration with model and local knowledge fallbacks",
+      "Conversation context and suggested questions",
+      "Animated intelligence core with light and dark themes"
+    ],
+    "architectureSummary": "React interface ↔ Express API ↔ Gemini / local portfolio knowledge",
+    "githubUrl": "https://github.com/SSukhvant/Portfolio2",
+    "liveUrl": "https://sukhvant.vercel.app",
+    "caseStudy": {
+      "overview": "A personal AI assistant that helps recruiters explore my professional background, technical skills, experience and projects through conversation.",
+      "problem": "Recruiters need a convenient way to explore relevant professional information.",
+      "approach": "Connected structured portfolio records to a conversational interface with fallback responses.",
+      "architecture": "React interface ↔ Express API ↔ Gemini / local portfolio knowledge",
+      "keyFeatures": [
+        "Portfolio-grounded answers with source navigation",
+        "Gemini integration with model and local knowledge fallbacks",
+        "Conversation context and suggested questions",
+        "Animated intelligence core with light and dark themes"
       ],
-      technology: [
-        { category: "Frontend", items: ["Next.js", "TypeScript", "Tailwind CSS"] },
-        { category: "Backend", items: ["Firebase", "Firestore"] }
+      "technology": [
+        {
+          "category": "Technology",
+          "items": [
+            "React",
+            "TypeScript",
+            "Node.js",
+            "Express.js",
+            "Gemini",
+            "Vite",
+            "Tailwind CSS"
+          ]
+        }
       ],
-      challenges: "Optimizing search latency across thousands of job listings while maintaining instant client-side state transitions.",
-      outcome: "An accessible, SEO-optimized career portal with sub-second page loads and seamless mobile UX."
+      "challenges": "Keeping answers grounded in recorded information and managing API availability.",
+      "outcome": "Integrated a working AI assistant into the public portfolio."
     }
   },
   {
-    id: "freelance-client-systems",
-    title: "Client Platforms & Commercial Systems",
-    slug: "client-platforms",
-    tagline: "Custom full-stack web solutions across E-commerce, NGO, Travel, and Marketing",
-    category: "Client Platforms",
-    featured: false,
-    stack: ["React", "TypeScript", "Node.js", "Express.js", "PostgreSQL", "Tailwind CSS"],
-    description: "A collection of commercial web applications delivered for diverse business clients, including high-converting digital marketing platforms, NGO donation hubs, booking systems for travel, and e-commerce stores.",
-    features: [
-      "Custom e-commerce storefronts with cart persistence and checkout pipelines",
-      "Travel booking and inquiry engines with interactive itinerary planners",
-      "Non-profit donation portals with donor analytics and transparency logs",
-      "High-converting marketing landing systems with analytics and lead routing"
+    "id": "freelance-client-systems",
+    "title": "Client Platforms & Websites",
+    "slug": "freelance-client-systems",
+    "category": "Client Platforms",
+    "featured": false,
+    "tagline": "Web development for businesses, travel, NGOs and commerce",
+    "stack": [
+      "React",
+      "Next.js",
+      "WordPress",
+      "Shopify",
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "Material UI"
     ],
-    architectureSummary: "React/Next.js ↔ Node.js API ↔ PostgreSQL/MySQL ↔ Payment/CRM integrations",
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com",
-    caseStudy: {
-      overview: "Freelance production development delivering tailored web applications with unique domain logic for commercial and non-profit organizations.",
-      problem: "Clients required bespoke digital experiences tailored to their exact operational workflows without the bloated overhead of generic template builders.",
-      approach: "Engineered scalable, performant TypeScript web applications with custom backends, intuitive CMS interfaces, and direct payment processing.",
-      architecture: "Modular React and Node.js components connected to secure SQL/NoSQL databases and integrated with third-party transactional APIs.",
-      keyFeatures: [
-        "Custom administrative dashboards for non-technical team members",
-        "Automated email notification and lead routing pipelines",
-        "Responsive accessibility compliance across all viewport sizes",
-        "Robust error boundaries and uptime logging"
+    "description": "Selected professional and freelance web development work across business websites, e-commerce, travel and nonprofit organizations.",
+    "features": [
+      "Responsive websites and reusable frontend components",
+      "WordPress and Shopify customization",
+      "API integration and CRUD workflows"
+    ],
+    "architectureSummary": "Frontend applications ↔ CMS / commerce platforms ↔ APIs",
+    "caseStudy": {
+      "overview": "Selected professional and freelance web development work across business websites, e-commerce, travel and nonprofit organizations.",
+      "problem": "Clients require websites suited to their business needs.",
+      "approach": "Delivered responsive interfaces and integrated existing platforms where appropriate.",
+      "architecture": "Frontend applications ↔ CMS / commerce platforms ↔ APIs",
+      "keyFeatures": [
+        "Responsive websites and reusable frontend components",
+        "WordPress and Shopify customization",
+        "API integration and CRUD workflows"
       ],
-      technology: [
-        { category: "Frontend", items: ["React", "TypeScript", "Tailwind CSS"] },
-        { category: "Backend", items: ["Node.js", "Express.js", "REST APIs"] },
-        { category: "Database", items: ["PostgreSQL", "MongoDB", "MySQL"] }
+      "technology": [
+        {
+          "category": "Technology",
+          "items": [
+            "React",
+            "Next.js",
+            "WordPress",
+            "Shopify",
+            "HTML",
+            "CSS",
+            "Bootstrap",
+            "Material UI"
+          ]
+        }
       ],
-      challenges: "Balancing tight turnaround times with rigorous code quality, strict security standards, and client-specific business constraints.",
-      outcome: "100% delivered client satisfaction with sustained uptime, increased lead conversions, and performant user interfaces."
+      "challenges": "Adapting implementation to different client requirements and timelines.",
+      "outcome": "Delivered client web projects across multiple industries."
     }
   }
 ];

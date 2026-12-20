@@ -1,3 +1,4 @@
+import { projectsData } from '../../data/projects';
 import React, { useState, useEffect, useRef } from 'react';
 import { Terminal, RotateCcw, HelpCircle, CornerDownLeft } from 'lucide-react';
 import { TerminalHistoryEntry, TerminalOutputItem, executeTerminalCommand } from '../../lib/terminalCommands';
@@ -51,7 +52,9 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
   }, [bootState, history]);
 
   const handleActionClick = (output: TerminalOutputItem) => {
-    if (output.actionType === 'open-ai') {
+    if (output.actionType === 'external-link' && output.externalUrl) {
+      window.open(output.externalUrl, '_blank', 'noopener,noreferrer');
+    } else if (output.actionType === 'open-ai') {
       onOpenAI();
     } else if (output.actionType === 'open-resume') {
       onOpenResume();
@@ -192,8 +195,8 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
           {bootState >= 1 && (
             <div className="space-y-0.5 pt-1">
               <div className="text-[#333333] dark:text-[#D4D4D4]"><span className="text-[#00873D] dark:text-[#00FF66]">✓</span> Profile loaded: Sukhvant Singh</div>
-              <div className="text-[#333333] dark:text-[#D4D4D4]"><span className="text-[#00873D] dark:text-[#00FF66]">✓</span> Projects loaded: [AI SaaS, Invoice Builder, CareerLooms]</div>
-              <div className="text-[#333333] dark:text-[#D4D4D4]"><span className="text-[#00873D] dark:text-[#00FF66]">✓</span> Sukhvant AI service: ONLINE</div>
+              <div className="text-[#333333] dark:text-[#D4D4D4]"><span className="text-[#00873D] dark:text-[#00FF66]">✓</span> Projects loaded: [{projectsData.filter(p => p.featured).map(p => p.title).join(', ')}]</div>
+              <div className="text-[#333333] dark:text-[#D4D4D4]"><span className="text-[#00873D] dark:text-[#00FF66]">✓</span> ORIN service: ONLINE</div>
             </div>
           )}
 
