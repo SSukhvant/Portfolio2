@@ -74,7 +74,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenAI, onScrollTo
                   className="font-mono-tech text-xs bg-[#FFFFFF] dark:bg-[#0E0E0E] hover:bg-[#F5F5F5] dark:hover:bg-[#151515] text-[#222222] dark:text-[#E5E5E5] border border-[#E5E7E5] dark:border-white/10 hover:border-[#00A84F]/40 dark:hover:border-[#00FF66]/30 px-4 py-2 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer"
                 >
                   <span className="text-[#00873D] dark:text-[#00FF66]">✦</span>
-                  <span>Ask Sukhvant AI for verified bio</span>
+                  <span>Ask ORIN for verified bio</span>
                 </button>
               </div>
             </div>
