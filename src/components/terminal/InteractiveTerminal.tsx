@@ -140,11 +140,11 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
 
   return (
     <div
-      className="w-full rounded-xl border border-[#151A15] bg-[#050505] shadow-2xl overflow-hidden flex flex-col font-mono-tech transition-all focus-within:border-[#00FF66]/40"
+      className="w-full rounded-xl border border-[#E5E7E5] dark:border-[#202020] bg-[#F7F8F7] dark:bg-[#080808] shadow-sm dark:shadow-2xl overflow-hidden flex flex-col font-mono-tech transition-all focus-within:border-[#00873D]/40 dark:focus-within:border-[#00FF66]/40"
       onClick={() => inputRef.current?.focus()}
     >
       {/* Linux Window Header */}
-      <div className="bg-[#0A0A0A] px-4 py-2.5 border-b border-[#151A15] flex items-center justify-between select-none">
+      <div className="bg-[#F0F2F0] dark:bg-[#0A0A0A] px-4 py-2.5 border-b border-[#E5E7E5] dark:border-[#202020] flex items-center justify-between select-none">
         <div className="flex items-center gap-2.5">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
@@ -152,14 +152,14 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
           </div>
           <span className="text-[#333333] text-xs">|</span>
-          <div className="flex items-center gap-1.5 text-xs text-[#8A8A8A]">
-            <Terminal className="w-3.5 h-3.5 text-[#00FF66]" />
-            <span className="font-medium text-[#E5E5E5]">sukhvant@workstation:~ (bash)</span>
+          <div className="flex items-center gap-1.5 text-xs text-[#666666] dark:text-[#8A8A8A]">
+            <Terminal className="w-3.5 h-3.5 text-[#00873D] dark:text-[#00FF66]" />
+            <span className="font-medium text-[#171717] dark:text-[#E5E5E5]">sukhvant@workstation:~ (bash)</span>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-[#8A8A8A]">
-          <span className="hidden sm:inline-block bg-[#00FF66]/10 text-[#00FF66] px-2 py-0.5 rounded text-[10px] border border-[#00FF66]/30 tracking-widest uppercase font-mono">
+        <div className="flex items-center gap-3 text-xs text-[#666666] dark:text-[#8A8A8A]">
+          <span className="hidden sm:inline-block bg-[#00873D]/10 dark:bg-[#00FF66]/10 text-[#00873D] dark:text-[#00FF66] px-2 py-0.5 rounded text-[10px] border border-[#00873D]/30 dark:border-[#00FF66]/30 tracking-widest uppercase font-mono">
             ● ONLINE
           </span>
           <button
@@ -169,9 +169,9 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
               setHistory([]);
             }}
             title="Reset Terminal Screen"
-            className="hover:text-white transition-colors p-1"
+            className="hover:text-black dark:hover:text-white transition-colors p-1"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-[#8A8A8A] hover:text-white" />
+            <RotateCcw className="w-3.5 h-3.5 text-[#666666] dark:text-[#8A8A8A] hover:text-black dark:hover:text-white" />
           </button>
         </div>
       </div>
@@ -179,52 +179,52 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
       {/* Terminal Viewport */}
       <div
         ref={terminalBodyRef}
-        className="p-4 sm:p-5 text-xs sm:text-[13px] overflow-y-auto max-h-[380px] sm:max-h-[420px] min-h-[280px] space-y-3 scroll-smooth text-[#E5E5E5] bg-[#050505]"
+        className="p-4 sm:p-5 text-xs sm:text-[13px] overflow-y-auto max-h-[380px] sm:max-h-[420px] min-h-[280px] space-y-3 scroll-smooth text-[#171717] dark:text-[#E5E5E5] bg-[#F7F8F7] dark:bg-[#080808]"
       >
         {/* Boot Sequence */}
-        <div className="space-y-1 text-[#8A8A8A]">
-          <div className="text-white flex items-center gap-1.5 font-medium">
-            <span className="text-[#00FF66]">$</span>
+        <div className="space-y-1 text-[#666666] dark:text-[#8A8A8A]">
+          <div className="text-[#171717] dark:text-white flex items-center gap-1.5 font-medium">
+            <span className="text-[#00873D] dark:text-[#00FF66]">$</span>
             <span>./initialize.sh</span>
           </div>
           <div className="text-[#666666]">Loading profile and workstation environment...</div>
 
           {bootState >= 1 && (
             <div className="space-y-0.5 pt-1">
-              <div className="text-[#D4D4D4]"><span className="text-[#00FF66]">✓</span> Profile loaded: Sukhvant Singh</div>
-              <div className="text-[#D4D4D4]"><span className="text-[#00FF66]">✓</span> Projects loaded: [AI SaaS, Invoice Builder, CareerLooms]</div>
-              <div className="text-[#D4D4D4]"><span className="text-[#00FF66]">✓</span> Sukhvant AI service: ONLINE</div>
+              <div className="text-[#333333] dark:text-[#D4D4D4]"><span className="text-[#00873D] dark:text-[#00FF66]">✓</span> Profile loaded: Sukhvant Singh</div>
+              <div className="text-[#333333] dark:text-[#D4D4D4]"><span className="text-[#00873D] dark:text-[#00FF66]">✓</span> Projects loaded: [AI SaaS, Invoice Builder, CareerLooms]</div>
+              <div className="text-[#333333] dark:text-[#D4D4D4]"><span className="text-[#00873D] dark:text-[#00FF66]">✓</span> Sukhvant AI service: ONLINE</div>
             </div>
           )}
 
           {bootState >= 2 && (
             <div className="pt-2 space-y-1">
-              <div className="text-white font-medium flex items-center gap-1">
-                <span className="text-[#00FF66]">$</span>
+              <div className="text-[#171717] dark:text-white font-medium flex items-center gap-1">
+                <span className="text-[#00873D] dark:text-[#00FF66]">$</span>
                 <span>whoami</span>
               </div>
-              <div className="text-[#FFFFFF] font-normal">Sukhvant Singh — Full Stack Developer & AI Engineer</div>
+              <div className="text-[#171717] dark:text-[#FFFFFF] font-normal">Sukhvant Singh — Full Stack Developer & AI Engineer</div>
             </div>
           )}
 
           {bootState >= 3 && (
             <div className="pt-2 space-y-1">
-              <div className="text-white font-medium flex items-center gap-1">
-                <span className="text-[#00FF66]">$</span>
+              <div className="text-[#171717] dark:text-white font-medium flex items-center gap-1">
+                <span className="text-[#00873D] dark:text-[#00FF66]">$</span>
                 <span>stack</span>
               </div>
-              <div className="text-[#A3A3A3]">React • Next.js • TypeScript • Node.js • PostgreSQL • AI Agents • MCP</div>
+              <div className="text-[#525252] dark:text-[#A3A3A3]">React • Next.js • TypeScript • Node.js • PostgreSQL • AI Agents • MCP</div>
             </div>
           )}
 
           {bootState >= 4 && (
             <div className="pt-2 space-y-1">
-              <div className="text-white font-medium flex items-center gap-1">
-                <span className="text-[#00FF66]">$</span>
+              <div className="text-[#171717] dark:text-white font-medium flex items-center gap-1">
+                <span className="text-[#00873D] dark:text-[#00FF66]">$</span>
                 <span>status</span>
               </div>
-              <div className="text-[#00FF66] font-medium flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00FF66] shadow-[0_0_6px_#00FF66] animate-pulse"></span>
+              <div className="text-[#00873D] dark:text-[#00FF66] font-medium flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00873D] dark:bg-[#00FF66] shadow-[0_0_6px_#00FF66] animate-pulse"></span>
                 Available for full-time opportunities & bespoke AI architecture
               </div>
             </div>
@@ -233,8 +233,8 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
 
         {/* Divider after boot */}
         {bootState >= 4 && (
-          <div className="border-t border-[#151A15] pt-2 text-[11px] text-[#666666]">
-            Type <span className="text-[#00FF66] font-medium">help</span> to explore commands, or click shortcuts below:
+          <div className="border-t border-[#E5E7E5] dark:border-[#202020] pt-2 text-[11px] text-[#666666]">
+            Type <span className="text-[#00873D] dark:text-[#00FF66] font-medium">help</span> to explore commands, or click shortcuts below:
           </div>
         )}
 
@@ -251,9 +251,9 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
         {/* Interactive Prompt Input */}
         {bootState >= 4 && (
           <form onSubmit={handleCommandSubmit} className="pt-1 flex items-center gap-2">
-            <label htmlFor="terminal-input" className="text-white whitespace-nowrap text-xs sm:text-[13px] flex items-center gap-1 font-mono">
-              <span className="text-[#00FF66]">sukhvant@workstation</span>
-              <span className="text-[#8A8A8A]">:~$</span>
+            <label htmlFor="terminal-input" className="text-[#171717] dark:text-white whitespace-nowrap text-xs sm:text-[13px] flex items-center gap-1 font-mono">
+              <span className="text-[#00873D] dark:text-[#00FF66]">sukhvant@workstation</span>
+              <span className="text-[#666666] dark:text-[#8A8A8A]">:~$</span>
             </label>
             <div className="relative flex-1 flex items-center">
               <input
@@ -266,15 +266,15 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
                 placeholder="Type 'help', 'projects', 'skills', 'ai'..."
                 autoComplete="off"
                 spellCheck="false"
-                className="w-full bg-transparent text-[#FFFFFF] focus:outline-none font-mono-tech text-xs sm:text-[13px] placeholder:text-[#444444]"
+                className="w-full bg-transparent text-[#171717] dark:text-[#FFFFFF] focus:outline-none font-mono-tech text-xs sm:text-[13px] placeholder:text-[#666666] dark:placeholder:text-[#777777]"
               />
-              <span className="terminal-cursor inline-block w-1.5 h-3.5 bg-[#00FF66] ml-0.5"></span>
+              <span className="terminal-cursor inline-block w-1.5 h-3.5 bg-[#00873D] dark:bg-[#00FF66] ml-0.5"></span>
             </div>
             <button
               id="term-submit-btn"
               type="submit"
               aria-label="Run command"
-              className="text-[#666666] hover:text-[#00FF66] p-1 transition-colors"
+              className="text-[#666666] hover:text-[#00873D] dark:hover:text-[#00FF66] p-1 transition-colors"
             >
               <CornerDownLeft className="w-3.5 h-3.5" />
             </button>
@@ -283,9 +283,9 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
       </div>
 
       {/* Quick Command Toolbar */}
-      <div className="bg-[#0A0A0A] border-t border-[#151A15] px-3 py-2 flex flex-wrap items-center gap-1.5 text-[11px]">
+      <div className="bg-[#F0F2F0] dark:bg-[#0A0A0A] border-t border-[#E5E7E5] dark:border-[#202020] px-3 py-2 flex flex-wrap items-center gap-1.5 text-[11px]">
         <span className="text-[#666666] font-medium mr-1 flex items-center gap-1 text-[10px] uppercase tracking-wider font-mono">
-          <HelpCircle className="w-3 h-3 text-[#00FF66]" />
+          <HelpCircle className="w-3 h-3 text-[#00873D] dark:text-[#00FF66]" />
           Quick:
         </span>
         {['projects', 'skills', 'ai', 'experience', 'whoami', 'npm run hire'].map((cmd) => (
@@ -296,7 +296,7 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
               e.stopPropagation();
               runQuickCommand(cmd);
             }}
-            className="bg-[#0E0E0E] hover:bg-[#151515] text-[#A3A3A3] hover:text-[#00FF66] border border-white/10 hover:border-[#00FF66]/30 px-2 py-0.5 rounded transition-all font-mono-tech text-[11px]"
+            className="bg-white dark:bg-[#0E0E0E] hover:bg-[#E9EDE9] dark:hover:bg-[#151515] text-[#525252] dark:text-[#A3A3A3] hover:text-[#00873D] dark:hover:text-[#00FF66] border border-[#E5E7E5] dark:border-white/10 hover:border-[#00873D]/30 dark:hover:border-[#00FF66]/30 px-2 py-0.5 rounded transition-all font-mono-tech text-[11px]"
           >
             {cmd}
           </button>
