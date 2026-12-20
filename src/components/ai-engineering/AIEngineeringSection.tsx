@@ -19,19 +19,19 @@ export const AIEngineeringSection: React.FC<AIEngineeringSectionProps> = ({
       description: "Implementing MCP servers and clients to bridge language models safely with real-world file systems, PostgreSQL databases, and proprietary APIs."
     },
     {
-      title: "Autonomous AI Agents",
+      title: "AI Agents",
       tag: "AGENTIC",
       description: "Building multi-turn agents capable of task breakdown, tool selection, parameter validation, self-correction, and structured JSON outputs."
     },
     {
       title: "Context-Aware Business Workflows",
       tag: "SAAS INTEGRATION",
-      description: "Embedding AI directly into operational SaaS apps (like Brownfleet and custom platforms) to automate invoice matching, data synthesis, and workflows."
+      description: "Exploring AI integration in SaaS products and context-aware workflows."
     },
     {
-      title: "Deterministic Prompt Engineering",
+      title: "Structured Prompt Engineering",
       tag: "RELIABILITY",
-      description: "Writing rigorous system prompts and Zod schemas to guarantee type-safe, hallucination-resistant LLM responses with zero unexpected output shapes."
+      description: "Using structured prompts and validation to improve response consistency and reduce unsupported outputs."
     }
   ];
 
@@ -41,7 +41,7 @@ export const AIEngineeringSection: React.FC<AIEngineeringSectionProps> = ({
         <SectionHeading
           number="02 / AI ENGINEERING"
           title="DEEP AI & AGENT ARCHITECTURES"
-          subtitle="Building software where AI acts as an autonomous, verified engine within real production systems."
+          subtitle="Building AI-enabled applications with context-aware workflows, retrieval and reliable fallbacks."
           commandPrompt="mcp list-tools --status"
         />
 
