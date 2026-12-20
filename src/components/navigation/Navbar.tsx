@@ -128,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ? 'text-[#FFFFFF] bg-[#080808] hover:bg-[#121212] border-[#151A15] hover:border-[#00FF66]/40'
                 : 'text-[#111111] bg-[#F5F5F5] hover:bg-[#EBEBEB] border-[#E0E0E0]'
             }`}
-            title="Open Sukhvant AI Core"
+            title="Open ORIN Core"
           >
             <AIOrb size="sm" state="idle" showOrbitalRing={false} />
             <span className="font-medium tracking-wider text-[11px]">AI CORE</span>
@@ -220,7 +220,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="flex-1 font-mono-tech text-xs bg-[#080808] text-[#FFFFFF] border border-[#151A15] py-2 rounded-lg font-medium flex items-center justify-center gap-2"
             >
               <AIOrb size="sm" state="idle" showOrbitalRing={false} />
-              <span>Ask Sukhvant AI</span>
+              <span>Ask ORIN</span>
             </button>
             <button
               id="mobile-nav-cmd-btn"
