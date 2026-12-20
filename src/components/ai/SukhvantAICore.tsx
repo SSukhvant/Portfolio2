@@ -55,7 +55,7 @@ export const SukhvantAICore: React.FC<SukhvantAICoreProps> = ({ onOpen, isOpen, 
           >
             {/* Perfectly Circular Colorful AI Energy Core */}
             <div className="relative shrink-0">
-              <AIOrb size="lg" state={isHovered ? 'hover' : 'idle'} />
+              <AIOrb size="lg" className="!w-20" state={isHovered ? 'hover' : 'idle'} />
             </div>
 
             {/* Brand / Online Service Label */}
