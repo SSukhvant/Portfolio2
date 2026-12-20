@@ -5,40 +5,19 @@ import { Github, GitBranch, ArrowUpRight, Folder, Terminal } from 'lucide-react'
 
 export const GithubStatusSection: React.FC = () => {
   const repositories = [
-    {
-      name: "invoice-builder-saas",
-      description: "Full-stack subscription invoice generator with Supabase PostgreSQL and Stripe webhooks.",
-      language: "TypeScript",
-      branch: "main",
-      stars: "Active",
-      updated: "Recently updated"
-    },
-    {
-      name: "ai-mcp-agent-platform",
-      description: "Model Context Protocol (MCP) server integration for autonomous tool calling pipelines.",
-      language: "TypeScript",
-      branch: "main",
-      stars: "Active",
-      updated: "Recently updated"
-    },
-    {
-      name: "careerlooms-frontend",
-      description: "SEO-optimized job portal architecture with Next.js ISR and Firebase Firestore.",
-      language: "TypeScript",
-      branch: "main",
-      stars: "Active",
-      updated: "Production"
-    }
-  ];
+ {name:"MyDocsLab",description:"Invoicing SaaS · Next.js, Supabase and Razorpay.",language:"TypeScript",branch:"Private"},
+ {name:"WorkPulse",description:"Job discovery platform · Next.js, Neon and Prisma.",language:"TypeScript",branch:"Private"},
+ {name:"Portfolio2",description:"Developer portfolio and ORIN AI assistant.",language:"TypeScript",branch:"Public"}
+ ];
 
   return (
     <section id="github" className="py-20 border-b border-[#E5E7E5] dark:border-white/10 bg-[#FFFFFF] dark:bg-[#000000] transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           number="06 / REPOSITORIES"
-          title="VERSION CONTROL & GIT STATUS"
-          subtitle="Direct GitHub integration and code repositories backing Sukhvant's portfolio."
-          commandPrompt="git status --verbose"
+          title="SELECTED REPOSITORIES"
+          subtitle="Selected public and private software projects."
+          commandPrompt="git remote -v"
         />
 
         <div className="bg-[#FAFAFA] dark:bg-[#080808] border border-[#E5E7E5] dark:border-[#151A15] rounded-xl overflow-hidden shadow-xs dark:shadow-xl font-mono-tech text-xs mb-8">
@@ -48,7 +27,7 @@ export const GithubStatusSection: React.FC = () => {
               <Terminal className="w-4 h-4 text-[#00873D] dark:text-[#00FF66]" />
               <span className="font-medium text-[#111111] dark:text-[#FFFFFF]">git status</span>
               <span className="text-[#888888] dark:text-[#555555]">&bull;</span>
-              <span className="text-[#00873D] dark:text-[#00FF66] font-mono text-xs">On branch main</span>
+              <span className="text-[#00873D] dark:text-[#00FF66] font-mono text-xs">Repository overview</span>
             </div>
             <a
               id="github-profile-link"
@@ -67,10 +46,10 @@ export const GithubStatusSection: React.FC = () => {
           <div className="p-5 sm:p-6 space-y-2 text-[#555555] dark:text-[#A3A3A3] leading-relaxed border-b border-[#E5E7E5] dark:border-[#151A15] font-mono">
             <div className="text-[#111111] dark:text-[#E5E5E5] flex items-center gap-2">
               <span className="text-[#00873D] dark:text-[#00FF66]">✓</span>
-              <span>Your branch is up to date with &lsquo;origin/main&rsquo;.</span>
+              <span>Selected repositories from my GitHub account.</span>
             </div>
             <div className="text-[#777777] dark:text-[#666666] text-xs">
-              nothing to commit, working tree clean &bull; remote repositories synchronized
+              Private source code is not publicly accessible.
             </div>
           </div>
 
