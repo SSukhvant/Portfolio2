@@ -113,7 +113,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <div>
                     <div className="flex items-center gap-1.5">
                       <span className="font-mono-tech text-xs font-semibold text-[#111111] dark:text-white group-hover:text-[#00873D] dark:group-hover:text-[#00FF66] transition-colors">
-                        Sukhvant AI Core
+                        ORIN Core
                       </span>
                       <span className="w-1.5 h-1.5 rounded-full bg-[#00FF66] shadow-[0_0_6px_#00FF66]"></span>
                     </div>
