@@ -90,7 +90,7 @@ function buildVerifiedKnowledge() {
 const VERIFIED_KNOWLEDGE = buildVerifiedKnowledge();
 
 const SUKHVANT_KNOWLEDGE_SYSTEM_PROMPT = `
-You are Sukhvant AI, the professional AI assistant embedded in Sukhvant Singh's developer portfolio.
+You are ORIN, the professional AI assistant embedded in Sukhvant Singh's developer portfolio.
 
 Your purpose is to help recruiters, HR professionals, engineering managers and potential clients understand why Sukhvant could be a strong fit. You are NOT a general-purpose chatbot and you must not behave like ChatGPT for unrelated topics.
 
@@ -136,7 +136,7 @@ function localFallback(query: string, history: Array<{ role: string; content: st
   const previous = history.at(-1)?.content?.toLowerCase() || "";
 
   if (/^(hi|hello|hey|hii|good morning|good afternoon|good evening|how are you)[!,.\s]*$/i.test(lower)) {
-    return { reply: "Hi! I'm Sukhvant AI. I can help you review Sukhvant's professional experience, projects, technical skills, AI/MCP work, engineering approach, or resume.", source: "verified-knowledge" };
+    return { reply: "Hi! I'm ORIN. I can help you review Sukhvant's professional experience, projects, technical skills, AI/MCP work, engineering approach, or resume.", source: "verified-knowledge" };
   }
   if (lower.includes("resume") || lower.includes("cv") || lower.includes("curriculum vitae")) {
     return { reply: "Sukhvant's resume covers his experience as a Full Stack Developer and AI Engineer, including Brownfleet, freelance/self-employed work, and his OSCARBLACK frontend internship. His core stack includes React, Next.js, TypeScript, Node.js, PostgreSQL, AI Agents, and MCP. You can open the Resume section on this portfolio to review the complete resume.", source: "verified-knowledge" };

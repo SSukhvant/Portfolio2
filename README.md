@@ -26,7 +26,7 @@ The goal is simple:
 
 ## `./features`
 
-### ✦ Sukhvant AI
+### ✦ ORIN
 
 A portfolio-native AI assistant built specifically around Sukhvant's professional profile.
 
@@ -253,7 +253,7 @@ For Vercel, configure the required environment variables in the project settings
                 ┌──────────────┴──────────────┐
                 │                             │
                 ▼                             ▼
-        Portfolio Interface             Sukhvant AI Orb
+        Portfolio Interface             ORIN Orb
                 │                             │
                 │                    Intent / Context
                 │                             │

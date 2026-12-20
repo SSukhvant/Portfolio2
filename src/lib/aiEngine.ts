@@ -115,7 +115,7 @@ function localAnswer(
 
   if (greeting(raw)) {
     return out(
-      "Hi! I'm Sukhvant AI. I can help you review Sukhvant's experience, employers, projects, technical skills, AI/MCP work, engineering approach, resume, contact details, availability, or fit for a role.",
+      "Hi! I'm ORIN. I can help you review Sukhvant's experience, employers, projects, technical skills, AI/MCP work, engineering approach, resume, contact details, availability, or fit for a role.",
       [
         'About',
         'Experience',
@@ -1125,7 +1125,7 @@ export async function querySukhvantAI(
       action: data.action,
     };
   } catch (error) {
-    console.warn('Sukhvant AI fallback:', error);
+    console.warn('ORIN fallback:', error);
     return localAnswer(message, conversationHistory);
   }
 }

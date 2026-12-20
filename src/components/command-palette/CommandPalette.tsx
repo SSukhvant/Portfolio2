@@ -29,7 +29,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const commandItems = [
     {
       id: 'ai',
-      label: 'Open Sukhvant AI Assistant',
+      label: 'Open ORIN Assistant',
       category: 'AI Engine',
       icon: <AIOrb size="sm" state="idle" showOrbitalRing={false} />,
       action: () => onOpenAI()
