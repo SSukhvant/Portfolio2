@@ -1,19 +1,10 @@
-import "dotenv/config";
-import express from "express";
-import path from "path";
-import { createHash } from "crypto";
-import { fileURLToPath } from "url";
-import { createServer as createViteServer } from "vite";
-import { GoogleGenAI } from "@google/genai";
-import { Resend } from "resend";
-import { profileData } from "./src/data/profile";
-import { experienceData } from "./src/data/experience";
-import { projectsData } from "./src/data/projects";
-import { skillsRecord } from "./src/data/skills";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
+import { createHash } from 'node:crypto';
+import { GoogleGenAI } from '@google/genai';
+import { Resend } from 'resend';
+import { profileData } from '../data/profile';
+import { experienceData } from '../data/experience';
+import { projectsData } from '../data/projects';
+import { skillsRecord } from '../data/skills';
 const MAX_AI_QUESTIONS = 7;
 const MAX_MESSAGE_LENGTH = 1000;
 const MAX_HISTORY_TURNS = 8;
@@ -29,17 +20,14 @@ const visitorSessions = new Map<string, VisitorSession>();
 const ipWindows = new Map<string, { startedAt: number; count: number }>();
 const contactWindows = new Map<string, { startedAt: number; count: number }>();
 
-function getClientIp(req: express.Request) {
-  const forwarded = req.headers["x-forwarded-for"];
+function getClientIp(req: Request) {
+  const forwarded = req.headers.get("x-forwarded-for");
   if (typeof forwarded === "string" && forwarded.length > 0) return forwarded.split(",")[0].trim();
-  return req.socket.remoteAddress || "unknown";
+  return "unknown";
 }
 
-function getVisitorId(req: express.Request) {
-  const cookieHeader = req.headers.cookie || "";
-  const match = cookieHeader.match(/(?:^|;\s*)sukhvant_ai_session=([^;]+)/);
-  if (match?.[1]) return match[1];
-  return createHash("sha256").update(`${getClientIp(req)}:${req.headers["user-agent"] || "unknown"}`).digest("hex");
+function getVisitorId(req: Request) {
+  return createHash("sha256").update(`${getClientIp(req)}:${req.headers.get("user-agent") || "unknown"}`).digest("hex");
 }
 
 function pruneStores() {
@@ -73,7 +61,7 @@ function checkContactRateLimit(ip: string) {
   return true;
 }
 
-function getSession(req: express.Request) {
+function getSession(req: Request) {
   const id = getVisitorId(req);
   let session = visitorSessions.get(id);
   if (!session || Date.now() - session.createdAt > SESSION_TTL_MS) {
@@ -173,26 +161,23 @@ function localFallback(query: string, history: Array<{ role: string; content: st
   return { reply: "I don't have enough verified information in Sukhvant's portfolio knowledge to answer that specifically. I can help with his experience, projects, skills, AI engineering, technologies, engineering approach, or potential fit for a role.", source: "verified-knowledge" };
 }
 
-async function startServer() {
-  const app = express();
-  const PORT = Number(process.env.PORT) || 3000;
-  app.use(express.json({ limit: "16kb" }));
 
-  app.post("/api/chat", async (req, res) => {
+async function parseBody(req: Request) { const raw = await req.text(); if (new TextEncoder().encode(raw).length > 16384) throw new Error('Body too large'); const value = JSON.parse(raw); if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Invalid body'); return value; }
+export async function chatHandler(req: Request) { let body; try { body = await parseBody(req); } catch { return Response.json({error:'Invalid request body'}, {status:400}); }
+
     pruneStores();
-    const { message, conversationHistory = [] } = req.body as { message?: unknown; conversationHistory?: Array<{ role?: unknown; content?: unknown }> };
-    if (typeof message !== "string" || message.trim().length === 0) return res.status(400).json({ error: "A valid message is required." });
+    const { message, conversationHistory = [] } = body as { message?: unknown; conversationHistory?: Array<{ role?: unknown; content?: unknown }> };
+    if (typeof message !== "string" || message.trim().length === 0) return Response.json({ error: "A valid message is required." }, { status: 400 });
     const cleanMessage = message.trim();
-    if (cleanMessage.length > MAX_MESSAGE_LENGTH) return res.status(400).json({ error: `Message must be ${MAX_MESSAGE_LENGTH} characters or fewer.` });
+    if (cleanMessage.length > MAX_MESSAGE_LENGTH) return Response.json({ error: `Message must be ${MAX_MESSAGE_LENGTH} characters or fewer.` }, { status: 400 });
 
     const ip = getClientIp(req);
-    if (!checkIpRateLimit(ip)) return res.status(429).json({ error: "Please wait a moment before sending another message." });
+    if (!checkIpRateLimit(ip)) return Response.json({ error: "Please wait a moment before sending another message." }, { status: 429 });
     const sessionId = getVisitorId(req);
-    if (!req.headers.cookie?.includes("sukhvant_ai_session=")) res.setHeader("Set-Cookie", `sukhvant_ai_session=${sessionId}; Path=/; Max-Age=${SESSION_TTL_MS / 1000}; SameSite=Lax; HttpOnly; Secure`);
     const session = getSession(req);
     const now = Date.now();
-    if (now - session.lastRequestAt < REQUEST_COOLDOWN_MS) return res.status(429).json({ error: "Please wait a moment before sending another message." });
-    if (session.questions >= MAX_AI_QUESTIONS) return res.status(429).json({ error: "Limit reached.", limitReached: true });
+    if (now - session.lastRequestAt < REQUEST_COOLDOWN_MS) return Response.json({ error: "Please wait a moment before sending another message." }, { status: 429 });
+    if (session.questions >= MAX_AI_QUESTIONS) return Response.json({ error: "Limit reached.", limitReached: true }, { status: 429 });
 
     const history = Array.isArray(conversationHistory)
       ? conversationHistory.filter((turn) => (turn?.role === "user" || turn?.role === "assistant" || turn?.role === "model") && typeof turn?.content === "string").slice(-MAX_HISTORY_TURNS).map((turn) => ({ role: turn.role === "user" ? "user" : "model", content: String(turn.content).slice(0, MAX_MESSAGE_LENGTH) }))
@@ -202,7 +187,7 @@ async function startServer() {
     if (apiKey) {
       try {
         const ai = new GoogleGenAI({ apiKey, httpOptions: { headers: { "User-Agent": "sukhvant-portfolio-ai" } } });
-        const contents: any[] = [...history, { role: "user", parts: [{ text: cleanMessage }] }];
+        const contents = [...history.map(turn => ({ role: turn.role, parts: [{ text: turn.content }] })), { role: "user", parts: [{ text: cleanMessage }] }];
         const candidateModels = [process.env.GEMINI_MODEL || "gemini-2.5-flash", "gemini-2.5-flash-lite"];
         for (const modelName of [...new Set(candidateModels)]) {
           try {
@@ -210,7 +195,7 @@ async function startServer() {
             if (response?.text?.trim()) {
               session.questions += 1;
               session.lastRequestAt = now;
-              return res.json({ reply: response.text.trim(), source: modelName });
+              return Response.json({ reply: response.text.trim(), source: modelName });
             }
           } catch (modelErr) { console.warn(`Gemini model ${modelName} failed:`, modelErr); }
         }
@@ -220,23 +205,23 @@ async function startServer() {
     const fallback = localFallback(cleanMessage, history);
     session.questions += 1;
     session.lastRequestAt = now;
-    return res.json(fallback);
-  });
+    return Response.json(fallback);
+}
+export async function contactHandler(req: Request) { let body; try { body = await parseBody(req); } catch { return Response.json({error:'Invalid request body'}, {status:400}); }
 
-  app.post("/api/contact", async (req, res) => {
     pruneStores();
     const ip = getClientIp(req);
-    if (!checkContactRateLimit(ip)) return res.status(429).json({ error: "Too many contact attempts. Please try again later." });
+    if (!checkContactRateLimit(ip)) return Response.json({ error: "Too many contact attempts. Please try again later." }, { status: 429 });
 
-    const { name, email, message } = req.body as { name?: unknown; email?: unknown; message?: unknown };
+    const { name, email, message } = body as { name?: unknown; email?: unknown; message?: unknown };
     const cleanName = typeof name === "string" ? name.trim() : "";
     const cleanEmail = typeof email === "string" ? email.trim() : "";
     const cleanMessage = typeof message === "string" ? message.trim() : "";
 
-    if (!cleanName || !cleanEmail || !cleanMessage) return res.status(400).json({ error: "Name, email and message are required." });
-    if (cleanName.length > 120) return res.status(400).json({ error: "Name is too long." });
-    if (cleanEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) return res.status(400).json({ error: "Please provide a valid email address." });
-    if (cleanMessage.length > 5000) return res.status(400).json({ error: "Message is too long." });
+    if (!cleanName || !cleanEmail || !cleanMessage) return Response.json({ error: "Name, email and message are required." }, { status: 400 });
+    if (cleanName.length > 120) return Response.json({ error: "Name is too long." }, { status: 400 });
+    if (cleanEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) return Response.json({ error: "Please provide a valid email address." }, { status: 400 });
+    if (cleanMessage.length > 5000) return Response.json({ error: "Message is too long." }, { status: 400 });
 
     const resendKey = process.env.RESEND_API_KEY;
     const recipient = process.env.CONTACT_EMAIL || profileData.contactEmail;
@@ -244,7 +229,7 @@ async function startServer() {
 
     if (!resendKey) {
       console.error("RESEND_API_KEY is not configured.");
-      return res.status(503).json({ error: "Email service is not configured yet." });
+      return Response.json({ error: "Email service is not configured yet." }, { status: 503 });
     }
 
     try {
@@ -270,31 +255,16 @@ async function startServer() {
 
       if (result.error) {
         console.error("Resend error:", result.error);
-        return res.status(502).json({ error: "Unable to dispatch the message right now. Please use the direct email option." });
+        return Response.json({ error: "Unable to dispatch the message right now. Please use the direct email option." }, { status: 502 });
       }
 
-      return res.json({ success: true });
+      return Response.json({ success: true });
     } catch (error) {
       console.error("Contact email failed:", error);
-      return res.status(500).json({ error: "Unable to dispatch the message right now. Please use the direct email option." });
+      return Response.json({ error: "Unable to dispatch the message right now. Please use the direct email option." }, { status: 500 });
     }
-  });
-
-  app.get("/api/health", (_req, res) => res.json({ status: "operational", runtime: "linux-x86_64", service: "sukhvant-portfolio-api", timestamp: new Date().toISOString() }));
-
-  if (process.env.NODE_ENV !== "production") {
-    const vite = await createViteServer({ server: { middlewareMode: true }, appType: "spa" });
-    app.use(vite.middlewares);
-  } else {
-    const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath));
-    app.get("*", (_req, res) => res.sendFile(path.join(distPath, "index.html")));
-  }
-  app.listen(PORT, "0.0.0.0", () => console.log(`Sukhvant Portfolio Dev Server running on http://localhost:${PORT}`));
 }
-
 function escapeHtml(value: string) {
   return value.replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char] || char));
 }
 
-startServer();
