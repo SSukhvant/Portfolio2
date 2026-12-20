@@ -25,7 +25,7 @@ export const SukhvantAIPanel: React.FC<SukhvantAIPanelProps> = ({ isOpen, onClos
   const suggestedQuestions = [
     "What AI & MCP experience does Sukhvant have?",
     "What are his strongest technical skills?",
-    "Tell me about the Invoice Builder SaaS architecture.",
+    "Tell me about MyDocsLab and its architecture.",
     "What did he build at Brownfleet?",
     "Why should I hire Sukhvant as a Full Stack Developer?"
   ];
@@ -95,7 +95,7 @@ export const SukhvantAIPanel: React.FC<SukhvantAIPanelProps> = ({ isOpen, onClos
       return;
     }
     onClose();
-    if (lower.includes('project') || lower.includes('invoice') || lower.includes('saas') || lower.includes('careerloom')) onNavigateSection('projects');
+    if (lower.includes('project') || lower.includes('invoice') || lower.includes('saas') || lower.includes('careerloom') || lower.includes('mydocslab') || lower.includes('workpulse') || lower.includes('orin')) onNavigateSection('projects');
     else if (lower.includes('experience') || lower.includes('brownfleet') || lower.includes('metabrs') || lower.includes('freelance') || lower.includes('oscarblack')) onNavigateSection('experience');
     else if (lower.includes('skill')) onNavigateSection('skills');
     else if (lower.includes('ai') || lower.includes('mcp')) onNavigateSection('ai-engineering');
