@@ -582,7 +582,7 @@ function localAnswer(
   ) {
     return out(
       "Sukhvant has hands-on experience building AI-powered SaaS systems and integrating AI workflows into full-stack applications. His recorded AI work includes LLM APIs, AI agents, context-aware workflows and Model Context Protocol (MCP), including connecting AI capabilities with tools and production services. At Brownfleet, he worked with Next.js, TypeScript, Node.js, PostgreSQL and APIs alongside AI and MCP integrations. His AI experience is focused on integrating AI into real software products, not just adding a chatbot UI.",
-      ['AI Engineering', 'AI-Powered SaaS Platform', 'Brownfleet Experience'],
+      ['AI Engineering', 'ORIN — Personal AI Assistant', 'Brownfleet Experience'],
       'navigate-ai'
     );
   }
@@ -625,7 +625,7 @@ function localAnswer(
   if (q.includes('postgresql') || q.includes('postgres')) {
     return out(
       "Yes. PostgreSQL is part of Sukhvant's backend/database skill set and appears in both his professional experience and projects. He has worked with PostgreSQL models, relational application data, REST APIs and production SaaS systems.",
-      ['Technical Skills', 'Brownfleet Experience', 'AI-Powered SaaS Platform'],
+      ['Technical Skills', 'Brownfleet Experience', 'ORIN — Personal AI Assistant'],
       'navigate-skills'
     );
   }
@@ -819,8 +819,8 @@ function localAnswer(
 
   if (q.includes('ai powered saas') || q.includes('ai saas')) {
     return out(
-      "The AI-Powered SaaS Platform is a context-aware intelligence platform built with Next.js, TypeScript, Node.js, PostgreSQL, AI APIs, AI Agents and MCP. It includes multi-agent tool orchestration, MCP connectors, structured outputs, real-time streaming and tenant-aware database isolation.",
-      ['AI-Powered SaaS Platform', 'AI Engineering'],
+      "The ORIN — Personal AI Assistant is a context-aware intelligence platform built with Next.js, TypeScript, Node.js, PostgreSQL, AI APIs, AI Agents and MCP. It includes multi-agent tool orchestration, MCP connectors, structured outputs, real-time streaming and tenant-aware database isolation.",
+      ['ORIN — Personal AI Assistant', 'AI Engineering'],
       'navigate-ai'
     );
   }
@@ -851,8 +851,8 @@ function localAnswer(
     ])
   ) {
     return out(
-      "Based on the documented architecture and feature scope, the AI-Powered SaaS Platform appears to demonstrate the broadest engineering scope because it combines full-stack application architecture with AI agents, LLM workflows and MCP tool integration.",
-      ['AI-Powered SaaS Platform', 'Projects', 'AI Engineering']
+      "Based on the documented architecture and feature scope, the ORIN — Personal AI Assistant appears to demonstrate the broadest engineering scope because it combines full-stack application architecture with AI agents, LLM workflows and MCP tool integration.",
+      ['ORIN — Personal AI Assistant', 'Projects', 'AI Engineering']
     );
   }
 
